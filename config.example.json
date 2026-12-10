@@ -1,0 +1,23 @@
+{
+  "server_name": "study-materials-mcp",
+  "roots": {
+    "course": "./examples/demo_materials/course",
+    "notes": "./examples/demo_materials/notes"
+  },
+  "default_roots": ["course", "notes"],
+  "allowed_subdirs": {
+    "course": ["", "lectures", "exams"]
+  },
+  "selected_files": {},
+  "extensions": [".pdf", ".pptx", ".md"],
+  "vision_ocr_bin": "./bin/vision-ocr",
+  "remote": {
+    "public_url": "https://mcp.example.com",
+    "port": 8766,
+    "github_scope": "read:user",
+    "allowed_redirect_uris": [
+      "https://chatgpt.com/connector/oauth/*",
+      "https://chatgpt.com/connector_platform_oauth_redirect"
+    ]
+  }
+}

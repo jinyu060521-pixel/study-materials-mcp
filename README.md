@@ -35,8 +35,10 @@ Install dependencies (Python `>=3.11`) and immediately search `"Faraday"` across
 uv venv
 uv pip install -e ".[remote,dev]"
 
-PYTHONPATH=src python3 scripts/quick_demo.py Faraday
+.venv/bin/python scripts/quick_demo.py Faraday
 ```
+
+All commands below invoke `.venv/bin/python` and `.venv/bin/pytest` directly (activating `.venv` first is optional).
 
 *(macOS only, optional)* Compile the local Apple Vision OCR helper so scanned pages in `examples/demo_materials/course/exams/01_scanned_practice.pdf` become searchable too:
 
@@ -74,7 +76,7 @@ Copy `config.example.json` to `config.json` (gitignored) and customize your dire
 **Stdio (Claude Desktop / Codex / MCP Inspector):**
 
 ```bash
-PYTHONPATH=src python3 -m study_materials_mcp.server stdio --config config.json
+.venv/bin/python -m study_materials_mcp.server stdio --config config.json
 ```
 
 Example MCP client registration:
@@ -93,8 +95,8 @@ Example MCP client registration:
 **Loopback HTTPS with Bearer Token:**
 
 ```bash
-export STUDY_MCP_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
-PYTHONPATH=src python3 -m study_materials_mcp.server http \
+export STUDY_MCP_TOKEN="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+.venv/bin/python -m study_materials_mcp.server http \
   --config config.json --port 8765 --tls-cert cert.pem --tls-key key.pem
 ```
 
@@ -106,7 +108,7 @@ If you want to connect your local library from a remote web client such as ChatG
 2. Optionally provision a dedicated single-hostname Cloudflare Tunnel:
 
    ```bash
-   python3 scripts/configure_cloudflare.py --hostname mcp.example.com --port 8766
+   .venv/bin/python scripts/configure_cloudflare.py --hostname mcp.example.com --port 8766
    ```
 
 3. Start the authenticated remote server bound only to `127.0.0.1`:
@@ -116,7 +118,7 @@ If you want to connect your local library from a remote web client such as ChatG
    export STUDY_MCP_OWNER_GITHUB_ID="12345678"
    export STUDY_MCP_GITHUB_CLIENT_ID="..."
    export STUDY_MCP_GITHUB_CLIENT_SECRET="..."
-   PYTHONPATH=src python3 -m study_materials_mcp.remote --config config.json
+   .venv/bin/python -m study_materials_mcp.remote --config config.json
    ```
 
 Every incoming request is verified by FastMCP's OAuth Proxy with PKCE (`S256`), `TrustedHostMiddleware`, and `OwnerVerifier`, which queries `https://api.github.com/user` and accepts only your configured immutable numeric `id`.
@@ -125,7 +127,7 @@ Every incoming request is verified by FastMCP's OAuth Proxy with PKCE (`S256`), 
 
 ```bash
 bash scripts/build_ocr.sh   # optional on macOS to enable live Vision OCR test
-PYTHONPATH=src pytest -v
+.venv/bin/pytest -v
 ```
 
 Tests verify allowlist enforcement, symlink/hardlink/FIFO/traversal rejection, `stdio` MCP tool calls, macOS Vision OCR on a synthetic rasterized PDF, loopback HTTPS certificate/Bearer/Host/Origin checks, and mock GitHub OAuth DCR + PKCE token exchange.

@@ -25,30 +25,28 @@ Generic filesystem MCP servers treat files as flat blobs. When studying from mul
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Try the Bundled Demo First (Zero Configuration)
 
-Requires Python `>=3.11`. Using `uv`:
+The repository already ships with `config.example.json` pointing to synthetic lecture slides, scanned exam PDFs, PPTX decks, and Markdown notes under `examples/demo_materials/`.
+
+Install dependencies (Python `>=3.11`) and immediately search `"Faraday"` across the bundled materials to see exact PDF `page`, PPTX `slide`, and Markdown `line` hits:
 
 ```bash
 uv venv
 uv pip install -e ".[remote,dev]"
+
+PYTHONPATH=src python3 scripts/quick_demo.py Faraday
 ```
 
-Generate the synthetic sample courseware (`examples/demo_materials/`) if you want to run smoke tests immediately:
-
-```bash
-python3 scripts/generate_demo_materials.py
-```
-
-*(macOS only, optional)* Compile the local Apple Vision OCR helper:
+*(macOS only, optional)* Compile the local Apple Vision OCR helper so scanned pages in `examples/demo_materials/course/exams/01_scanned_practice.pdf` become searchable too:
 
 ```bash
 bash scripts/build_ocr.sh
 ```
 
-### 2. Configure Your Material Roots
+### 2. Point to Your Own Course Folders & Notes
 
-Copy `config.example.json` to `config.json` (which is gitignored) and customize your directories:
+Copy `config.example.json` to `config.json` (gitignored) and customize your directories:
 
 ```json
 {
